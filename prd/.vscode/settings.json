@@ -1,9 +1,9 @@
 {
   "liveServer.settings.port": 5504,
   "workbench.colorCustomizations": {
-  "editor.background": "#100025",
-  "sideBar.background": "#100025",
-  "activityBar.background": "#230050"
+  "editor.background": "#002125",
+  "sideBar.background": "#002125",
+  "activityBar.background": "#002125"
 }
 
 }
