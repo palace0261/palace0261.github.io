@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FEELWORLD L3 / L3 PRO Comparison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Roboto', 'Noto Sans KR', sans-serif;
+    background: #0d1117;
+    color: #fff;
+}
+
+.banner {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 64px 48px 54px;
+    background: #0f1520;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #222c3a;
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+}
+
+/* 헤더 */
+.header {
+    text-align: center;
+    margin-bottom: 34px;
+}
+
+.eyebrow-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: #172638;
+    border: 1px solid #2a4666;
+    color: #5cb5ff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.header h1 {
+    font-size: 46px;
+    margin: 16px 0 10px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    color: #ffffff;
+}
+
+.header p {
+    color: #9fb2c8;
+    font-size: 16px;
+    margin: 0;
+}
+
+/* 상단 4대 핵심 아이콘 요약 바 */
+.quick-badges {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 34px;
+}
+
+.q-badge {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 14px;
+    border-radius: 12px;
+    background: #151e2c;
+    border: 1px solid #253347;
+}
+
+.q-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: #1c2d42;
+    border: 1px solid #2e496b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #63b5ff;
+    flex-shrink: 0;
+}
+
+.q-text strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 2px;
+}
+
+.q-text span {
+    display: block;
+    font-size: 11.5px;
+    color: #8ca1ba;
+}
+
+/* 메인 제품 비교 카드 */
+.products {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px;
+}
+
+.product {
+    padding: 28px 30px;
+    border: 1px solid #273549;
+    border-radius: 20px;
+    background: #141c29;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.product.pro {
+    background: #162233;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tag {
+    color: #7cc0ff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.pro-pill {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    background: #268bff;
+    color: #ffffff;
+    position: absolute;
+    right: 24px;
+    top: 26px;
+}
+
+.product-title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 10px 0 18px;
+}
+
+.product h2 {
+    font-size: 36px;
+    margin: 0;
+    font-weight: 900;
+}
+
+.port-summary {
+    font-size: 13px;
+    font-weight: 700;
+    color: #93c5fd;
+    background: #1b2e46;
+    border: 1px solid #2e4c73;
+    padding: 4px 10px;
+    border-radius: 6px;
+    display: none;
+}
+
+.product-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 18px;
+    border-radius: 14px;
+    background: #101722;
+    border: 1px solid #222f42;
+}
+
+.product.pro .product-visual {
+    background: #111b29;
+    border-color: #2b4463;
+}
+
+.product-visual img {
+    width: 100%;
+    display: block;
+}
+
+/* 스펙 리스트 (아이콘 포함) */
+.spec {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    border-top: 1px solid #243144;
+    padding: 15px 0;
+}
+
+.spec-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: #1b2636;
+    border: 1px solid #2b3b52;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #69b7ff;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.product.pro .spec-icon.pro-accent {
+    background: #1f3959;
+    border-color: #3a6496;
+    color: #7cc4ff;
+}
+
+.spec-body {
+    flex: 1;
+}
+
+.spec-body span {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #7f94ae;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.spec-body strong {
+    display: block;
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: #f3f7fc;
+}
+
+.spec-body small {
+    display: block;
+    margin-top: 4px;
+    font-size: 12.5px;
+    color: #97acc4;
+}
+
+.highlight {
+    color: #5cb8ff;
+}
+
+/* 하단 추천 대상 박스 */
+.recommend-box {
+    margin-top: auto;
+    padding: 13px 15px;
+    border-radius: 10px;
+    background: #101621;
+    border: 1px dashed #2c3c52;
+    font-size: 12.5px;
+    color: #b7c8dc;
+    line-height: 1.5;
+    display: none;
+}
+
+.recommend-box b {
+    color: #69b7ff;
+}
+
+/* L3 / L3 PRO 공통 사양 바 (중복 제거용 통합 영역) */
+.common-specs-bar {
+    margin-top: 24px;
+    padding: 20px 24px;
+    border: 1px solid #263549;
+    border-radius: 16px;
+    background: #121a26;
+}
+
+.common-specs-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #7cc0ff;
+    margin-bottom: 14px;
+    text-align: center;
+}
+
+.common-specs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.common-spec-item {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #0d131d;
+    border: 1px solid #202c3d;
+}
+
+.common-spec-item span {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: #7f94ae;
+    margin-bottom: 5px;
+}
+
+.common-spec-item strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #f3f7fc;
+    margin-bottom: 3px;
+}
+
+.common-spec-item small {
+    display: block;
+    font-size: 12px;
+    color: #95a9c0;
+    line-height: 1.45;
+}
+
+/* 하단 공통 핵심 기능 섹션 */
+.features-bar {
+    margin-top: 24px;
+    padding: 26px;
+    border: 1px solid #263549;
+    border-radius: 18px;
+    background: #131b27;
+}
+
+.features-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.features-header::before,
+.features-header::after {
+    content: "";
+    height: 1px;
+    width: 60px;
+    background: #2c3d54;
+}
+
+.features-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #69b7ff;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.feature-item {
+    padding: 18px 16px;
+    border-radius: 12px;
+    background: #0e141e;
+    border: 1px solid #202c3d;
+}
+
+.f-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #19293d;
+    border: 1px solid #2b4566;
+    color: #63b5ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.feature-item strong {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+}
+
+.feature-item span {
+    display: block;
+    font-size: 12.5px;
+    color: #95a9c0;
+    line-height: 1.5;
+}
+
+/* 푸터 */
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #222e3f;
+    color: #aebed1;
+    font-size: 14.5px;
+}
+
+.footer strong {
+    color: #63b5ff;
+}
+
+@media(max-width:960px) {
+    .quick-badges { grid-template-columns: repeat(2, 1fr); }
+    .common-specs-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width:700px) {
+    .banner { padding: 40px 18px; }
+    .header h1 { font-size: 32px; }
+    .quick-badges { grid-template-columns: 1fr; }
+    .products { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<section class="banner">
+<div class="content">
+
+    <!-- 상단 타이틀 -->
+    <div class="header">
+        <div class="eyebrow-badge">
+            FEELWORLD
+        </div>
+        <h1>NEW Video Switcher L3 / L3 PRO</h1>
+        <p>4채널 멀티 카메라 라이브 스위칭, RTMP 송출, 오디오 믹싱</p>
+    </div>
+
+    <!-- 상단 4대 핵심 아이콘 요약 바 -->
+    <div class="quick-badges">
+        <div class="q-badge">
+            <div class="q-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <div class="q-text">
+                <strong>최대 4K60p 입력</strong>
+                <span>HDMI 2.0 & 10-bit 처리</span>
+            </div>
+        </div>
+
+        <div class="q-badge">
+            <div class="q-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
+            </div>
+            <div class="q-text">
+                <strong>4채널 동시 송출</strong>
+                <span>LAN RTMP (최대 16Mbps)</span>
+            </div>
+        </div>
+
+        <div class="q-badge">
+            <div class="q-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <div class="q-text">
+                <strong>16:9 & 9:16 숏폼</strong>
+                <span>가로·세로 라이브 완벽 대응</span>
+            </div>
+        </div>
+
+        <div class="q-badge">
+            <div class="q-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+            </div>
+            <div class="q-text">
+                <strong>원터치 USB 녹화</strong>
+                <span>MP4 다이렉트 레코딩</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 모델 차이 중심 비교 카드 -->
+    <div class="products">
+
+        <!-- L3 -->
+        <div class="product">
+            <div class="card-top">
+                <div class="tag">STANDARD</div>
+            </div>
+            <div class="product-title-row">
+                <h2>L3</h2>
+                <div class="port-summary">4 × HDMI</div>
+            </div>
+
+            <div class="product-visual">
+                <img src="/img/l3-n/l3.png" alt="FEELWORLD L3">
+            </div>
+
+            <div class="spec">
+                <div class="spec-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/><polyline points="17 14 20 17 17 20"/></svg>
+                </div>
+                <div class="spec-body">
+                    <span>VIDEO INPUT</span>
+                    <strong>4 × HDMI</strong>
+                    <small>HDMI 1·2 최대 4K60p / HDMI 3·4 최대 1080p60</small>
+                </div>
+            </div>
+
+            <div class="recommend-box">
+                <b>RECOMMENDED FOR</b> · DSLR·미러리스·PC 등 <b>HDMI 기반 스튜디오, 유튜브, 강의·세미나</b> 라이브 환경
+            </div>
+        </div>
+
+        <!-- L3 PRO -->
+        <div class="product pro">
+            <div class="card-top">
+                <div class="tag">PROFESSIONAL</div>
+                <div class="pro-pill">3G-SDI 탑재</div>
+            </div>
+            <div class="product-title-row">
+                <h2>L3 PRO</h2>
+                <div class="port-summary">4 × HDMI + 4 × SDI</div>
+            </div>
+
+            <div class="product-visual">
+                <img src="/img/l3/l3pro.png" alt="FEELWORLD L3 PRO">
+            </div>
+
+            <div class="spec">
+                <div class="spec-icon pro-accent">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/><polyline points="17 14 20 17 17 20"/></svg>
+                </div>
+                <div class="spec-body">
+                    <span>VIDEO INPUT</span>
+                    <strong>4 × HDMI & 4 × 3G-SDI</strong>
+                    <small class="highlight">방송 캠코더·장거리 케이블 전송용 3G-SDI 4입력 확장</small>
+                </div>
+            </div>
+
+            <div class="recommend-box">
+                <b>RECOMMENDED FOR</b> · 방송용 캠코더·SDI PTZ 및 장거리 배선이 필요한 <b>공연장, 교회, 대형 컨퍼런스</b> 중계
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 두 모델 동일 스펙 한 번만 표기 -->
+    <div class="common-specs-bar">
+        <div class="common-specs-title">공통 사양</div>
+        <div class="common-specs-grid">
+            <div class="common-spec-item">
+                <span>VIDEO OUTPUT</span>
+                <strong>2 × HDMI (Multiview / PGM)</strong>
+                <small>멀티뷰 모니터링 및 프로그램 독립 출력</small>
+            </div>
+            <div class="common-spec-item">
+                <span>USB & STREAMING</span>
+                <strong>USB 3.0 (UVC/UAC) · 4ch 동시 RTMP</strong>
+                <small>별도 캡처보드 없이 PC·모바일 라이브 연동</small>
+            </div>
+            <div class="common-spec-item">
+                <span>CONTROL & AUDIO</span>
+                <strong>T-Bar · PTZ(최대 4대) · 7ch 오디오 믹싱</strong>
+                <small>2 × 3.5mm MIC/LINE 입력 · AFV 오디오 연동</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- 하단 공통 핵심 기능 섹션 -->
+    <div class="features-bar">
+        <div class="features-header">
+            <div class="features-title">특징</div>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="f-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><rect x="12" y="9" width="7" height="5" rx="1" fill="currentColor" fill-opacity="0.35"/></svg>
+                </div>
+                <strong>풍부한 화면 연출 & 합성</strong>
+                <span>16가지 전환 효과, 8가지 PIP 레이아웃, 크로마·루마 키, 로고·배경 이미지 및 6개 매크로 지원</span>
+            </div>
+
+            <div class="feature-item">
+                <div class="f-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </div>
+                <strong>4개 플랫폼 동시 라이브</strong>
+                <span>이더넷 연결만으로 최대 4곳 동시 RTMP 송출 및 USB 3.0 비압축급 UVC 캡처 동시 활용</span>
+            </div>
+
+            <div class="feature-item">
+                <div class="f-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                </div>
+                <strong>7ch 오디오 & PTZ 원격 제어</strong>
+                <span>모든 영상 소스·외부 마이크 7채널 믹싱, 오디오 팔로우 비디오(AFV), PTZ 4대 팬·틸트·줌 제어</span>
+            </div>
+
+            <div class="feature-item">
+                <div class="f-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </div>
+                <strong>이중 전원 & 안정적 현장 운용</strong>
+                <span>DC 12V/3A + USB PD 3.0 듀얼 전원 백업, 저소음 쿨링 팬, 약 1kg 컴팩트 바디</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 하단 푸터 -->
+    <div class="footer">
+        <strong>FEELWORLD L3 / L3 PRO</strong> 정식 출시 — 소규모 스튜디오부터 전문 중계 현장까지 완벽한 올인원 스위처
+    </div>
+
+</div>
+</section>
+
+</body>
+</html>
